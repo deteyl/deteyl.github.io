@@ -105,7 +105,7 @@ pre.hist{white-space:pre-wrap;font:inherit;font-size:13.5px;background:var(--car
 <body>
 <header>
   <h1>Тренировка A/B</h1>
-  <p class="sub">Версия 1.6 · всё тело · 3 раза в неделю, A и B по очереди</p>
+  <p class="sub">Версия 1.7 · всё тело · 3 раза в неделю, A и B по очереди</p>
 </header>
 <nav role="tablist" id="tabs"></nav>
 <main id="main"></main>
@@ -373,6 +373,7 @@ hipflex:{ base:{f:[[132,176],[38,172]],kn:['R','D'],el:'L',h:{hipr:[4,-3]},ta:0}
   S:[[1,1.5,'таз подкрутить и подать вперёд','c'],[1,2.5,'держать · тянет спереди бедра','h'],[0,1.5,'','c']] }
 };
 
+ANIMS.scap=Object.assign({},ANIMS.hang,{S:[[1,1,'лопатки вниз · руки прямые','c'],[1,0.6,'лопатки вниз · руки прямые','h'],[0,1,'отпустить','c'],[0,0.6,'отпустить','h']]});
 const V = (a,b,t) => [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t];
 function ik(a,b,l1,l2,pref){
   const dx=b[0]-a[0], dy=b[1]-a[1], d=Math.hypot(dx,dy)||0.001;
@@ -449,7 +450,7 @@ function svgOf(A,p){
   return o;
 }
 const CDN='https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/';
-const PH={squat:['Barbell_Squat',[0,1]],goblet:['Goblet_Squat',[0,1]],bench:['Barbell_Bench_Press_-_Medium_Grip',[0,1]],pullup:['Pullups',[0,1]],hyper:['Hyperextensions_Back_Extensions',[0,1]],lateral:['Side_Lateral_Raise',[0,1]],pushdown:['Triceps_Pushdown',[0,0.5,1]],rdl:['Romanian_Deadlift',[1,0]],ohp:['Dumbbell_Shoulder_Press',[1,0]],row:['Seated_Cable_Rows',[0,1]],bss:['Split_Squat_with_Dumbbells',[0,1]],incline:['Incline_Dumbbell_Press',[1,0]],curl:['EZ-Bar_Curl',[0,0.5,1]],bwsquat:['Bodyweight_Squat',[0,1]],pushup:['Pushups',[0,1]],hinge:['Good_Morning',[0,1]],hang:['Pullups',[0]],lsit:['Dips_-_Chest_Version',[0]],sideplank:['Side_Bridge',[1]]};
+const PH={squat:['Barbell_Squat',[0,1]],goblet:['Goblet_Squat',[0,1]],bench:['Barbell_Bench_Press_-_Medium_Grip',[0,1]],pullup:['Pullups',[0,1]],hyper:['Hyperextensions_Back_Extensions',[0,1]],lateral:['Side_Lateral_Raise',[0,1]],pushdown:['Triceps_Pushdown',[0,0.5,1]],rdl:['Romanian_Deadlift',[1,0]],ohp:['Dumbbell_Shoulder_Press',[1,0]],row:['Seated_Cable_Rows',[0,1]],bss:['Split_Squat_with_Dumbbells',[0,1]],incline:['Incline_Dumbbell_Press',[1,0]],curl:['EZ-Bar_Curl',[0,0.5,1]],bwsquat:['Bodyweight_Squat',[0,1]],pushup:['Pushups',[0,1]],hinge:['Good_Morning',[0,1]],hang:['Pullups',[0]],lsit:['Dips_-_Chest_Version',[0]],sideplank:['Side_Bridge',[1]],hipflex:['Kneeling_Hip_Flexor',[0,1]],armcircle:['Arm_Circles',[0,1,0,1]],hollow:['Tuck_Crunch',[1,1]],deepsquat:['Goblet_Squat',[1,1]],scap:['Scapular_Pull-Up',[0,1]]};
 function fig(name,cap){
   const A=ANIMS[name]; if(!A) return '';
   const P=PH[name], shots=P?'<div class="shots"><img class="p0" alt="" loading="lazy" src="'+CDN+P[0]+'/0.jpg"><img class="p1" alt="" loading="lazy" src="'+CDN+P[0]+'/1.jpg"></div>':'';
@@ -508,6 +509,16 @@ for(const k in KEYS) EX[k].key=KEYS[k];
 ].forEach((t,i)=>{STATIC[i].now=t;});
 STATIC[2].cue='Это планка на боку, а не лицом вниз. Таз не проваливается к полу и не уходит назад. Смотришь вперёд.';
 ['deepsquat','hang','hipflex'].forEach((a,i)=>{MOB[i].anim=a;});
+[
+ ['Возьмись за перекладину шведской стенки на уровне груди и опустись в самый низ приседа, пятки на полу. Сиди 45 секунд, слегка покачиваясь. 2 раза.','На фото человек с гирей — у тебя без веса, руки держатся за стенку. Колени смотрят наружу, спина не круглая.'],
+ ['Повисни на верхней перекладине шведской стенки спиной к ней, расслабься и дыши. 30 секунд, 2 раза.','Руки прямые, плечи расслаблены. Тянутся плечи и верх спины.'],
+ ['Встань на одно колено, вторая нога впереди под прямым углом. Подкрути таз под себя и подай его вперёд, корпус прямой. Держи 45 секунд, потом поменяй ногу. По одному разу на каждую.','Тянуть должно спереди бедра той ноги, что сзади. Если тянет поясницу — сильнее подкрути таз.']
+].forEach((t,i)=>{MOB[i].now=t[0];MOB[i].cue=t[1];});
+STATIC[4].cue='На фото руки за головой — у тебя руки тянутся вперёд к коленям. Поясница прижата к полу всё время. Оторвалась — заканчивай подход.';
+STATIC[3].cue='Фото для этой позы не нашлось, смотри схему: ладони на полу, стопы упёрты в стену, тело прямое под 45°. Толкаешь пол, руки прямые. Выход — шагаешь ногами вниз.';
+EX.pullup.pick='Первая тренировка — тяга верхнего блока к груди. На второй проверь подтягивания: сделал 5 чистых из полного виса — дальше подтягиваешься, меньше — остаёшься на блоке.';
+EX.row.pick='Бери рычажный тренажёр с упором в грудь. Занят — блок сидя, как на фото.';
+EX.lateral.pick='С гантелями, стоя. Блок не нужен.';
 const flow=(rows,why)=>'<table><tr><th>Минуты</th><th>Что</th></tr>'+rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')+'</table><div class="note">'+why+'</div>';
 const WHY_ST='<b>Когда статика.</b> Всегда после силовой части. Удержания утомляют хват, плечи и корпус, а они нужны в подтягиваниях, жимах и тягах. Сделаешь статику первой — просядут веса в главном.';
 const BIKE2='<div class="note"><b>Про велосипед.</b> Он бывает в двух ролях, не путай. Первая — 3 спокойные минуты в разминке, в самом начале и A, и B. Вторая — интервалы на выносливость, только в B и только в самом конце. Статика стоит после силовой и до интервалов; с разминочными тремя минутами она никак не связана.</div>';
@@ -529,7 +540,7 @@ function card(n, e, open){
   const li = a => a.map(x=>'<li>'+x+'</li>').join('');
   return `<details ${open?'open':''}><summary><span class="num">${n}</span><span class="ttl">${e.t}<span class="dose">${e.dose}</span></span><span class="chev">›</span></summary>
   <div class="body">
-   ${e.key?`<div class="key"><small>Главное</small>${e.key}</div>`:''}${fig(e.anim||e.id)}${PH[e.anim||e.id]?'<p class="q">Фото: открытая база free-exercise-db. Два кадра — старт и конец, сменяются в рабочем темпе. Тап — пауза.</p>':''}
+   ${e.key?`<div class="key"><small>Главное</small>${e.key}</div>`:''}${e.pick?`<div class="key"><small>Какой вариант брать</small>${e.pick}</div>`:''}${fig(e.anim||e.id)}${PH[e.anim||e.id]?'<p class="q">Фото: открытая база free-exercise-db. Два кадра — старт и конец, сменяются в рабочем темпе. Тап — пауза.</p>':''}
    <h3>Что работает</h3><p>${e.what}</p>
    <h3>Настройка</h3><ul>${li(e.setup)}</ul>
    <h3>Движение</h3><ul>${li(e.move)}</ul>
@@ -563,7 +574,7 @@ function warm(first, extra, xa, xc){
     <li>10 кругов прямыми руками вперёд и 10 назад.</li>
     <li>${extra}</li>
    </ul>
-   <div class="figs">${fig('bwsquat','Приседания')}${fig('hinge','Наклоны (у тебя без штанги, руки на бёдрах)')}${fig('armcircle','Круги руками')}${fig(xa,xc)}</div>
+   <div class="figs">${fig('bwsquat','Приседания')}${fig('hinge','Наклоны (у тебя без штанги, руки на бёдрах)')}${fig('armcircle','Круги руками: сначала мелкие, потом широкие')}${fig(xa,xc)}</div>
    <h3>3. Подводящие подходы · 3 минуты</h3>
    <p>Для первого упражнения (${first}): пустой гриф × 10, половина рабочего веса × 5, три четверти × 3. Отдых между ними 30–60 секунд. Это не рабочие подходы, усталости быть не должно.</p>
    <h3>Дальше по ходу</h3>
@@ -576,7 +587,7 @@ const ORDER = `<div class="note"><b>Почему такой порядок.</b> 
 
 const html = {
 A: `<h2>Ход тренировки</h2>${FLOW_A}
- ${warm('присед','5 «лопаточных» подтягиваний: висишь на прямых руках, тянешь лопатки вниз и отпускаешь.','hang','Лопатки в висе')}${ORDER}
+ ${warm('присед','5 «лопаточных» подтягиваний: висишь на прямых руках, тянешь лопатки вниз и отпускаешь.','scap','Лопатки в висе')}${ORDER}
  ${card('1',EX.squat)}${card('1а',EX.gobletSquat)}${card('2',EX.bench)}${card('3',EX.pullup)}${card('4',EX.hyper)}${card('5',EX.lateral)}${card('6',EX.pushdown)}
  <h2>Статика A · 8 минут · после силовой</h2>${scard('7',STATIC[0])}${scard('8',STATIC[1])}${scard('9',STATIC[2])}
  <h2>Подвижность · 4 минуты</h2>${MOB.map((m,i)=>scard(10+i,m)).join('')}`,
