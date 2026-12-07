@@ -105,7 +105,7 @@ pre.hist{white-space:pre-wrap;font:inherit;font-size:13.5px;background:var(--car
 <body>
 <header>
   <h1>Тренировка A/B</h1>
-  <p class="sub">Версия 1.5 · всё тело · 3 раза в неделю, A и B по очереди</p>
+  <p class="sub">Версия 1.6 · всё тело · 3 раза в неделю, A и B по очереди</p>
 </header>
 <nav role="tablist" id="tabs"></nav>
 <main id="main"></main>
@@ -318,7 +318,7 @@ pullup:{ bg:BAR, base:{h:[100,-8],kn:'R',el:'D'},
   S:[[1,0.9,'вверх · быстро','f'],[1,0.4,'подбородок над перекладиной','h'],[0,2.5,'вниз · подконтрольно, 2–3 с','c'],[0,1,'полный вис · руки прямые','h']] },
 hang:{ bg:BAR, base:{h:[100,-8],ta:0,f:[104,170],kn:'R',el:'D'},
   P:[{hip:[100,97],sr:-5},{hip:[100,92],sr:0}],
-  S:[[0,1.8,'пассивный вис · плечи у ушей','h'],[1,1,'лопатки вниз','c'],[1,2,'активный вис · шея длинная','h'],[0,1,'расслабить','c']] },
+  S:[[0,3,'вис на прямых руках','h']] },
 hyper:{ bg:'<path class="eq" d="M50 180 H128 M116 130 V180 M54 177 L66 165 M60 171 V180"/><circle class="eqf" cx="116" cy="127" r="6"/>',
   base:{f:[60,170],hip:[116.5,113.5],h:'chest',kn:'R',el:'D'},
   P:[{ta:45},{ta:135}],
@@ -354,16 +354,16 @@ curl:{ base:{hip:[98,100],ta:0,f:[100,176],kn:'R',el:'L'}, att:[{t:'plate',at:'h
 lsit:{ bg:'<path class="eq" d="M70 99 H130 M76 99 V180 M124 99 V180"/>',
   base:{h:[100,96],ta:0,kn:'R',el:'L'},
   P:[{hip:[100,93],f:[103,170]},{hip:[98,93],f:[128,118]},{hip:[97,93],f:[174,90]}],
-  S:[[0,1.8,'ступень 1 · упор, плечи вниз','h'],[1,1,'','c'],[1,1.8,'ступени 2–3 · группировка','h'],[2,1,'','c'],[2,1.8,'ступень 4 · уголок','h'],[0,1.2,'','c']] },
+  S:[[0,3,'упор: руки прямые, плечи вниз, ноги висят','h']] },
 sideplank:{ base:{f:[16,177],kn:'U',el:'D'},
   P:[{hip:[93.5,160],ta:77.9,h:[[166,176],[140,99]]},{hip:[93.5,171],ta:66.7,h:[[164,176],[138,100]]}],
-  S:[[0,2.5,'правильно · прямая линия','h'],[1,0.6,'','c'],[1,1.5,'ошибка · таз провис','x'],[0,0.6,'','c']] },
+  S:[[0,3,'локоть под плечом, тело прямой линией','h']] },
 handstand:{ bg:'<path class="eq" d="M158 -24 V180"/>', base:{kn:'R',el:'L'},
   P:[{hip:[96,93],ta:225,f:[152,37],h:[60,178]},{hip:[144,79],ta:187.2,f:[150,0],h:[136,178]}],
-  S:[[0,2,'ступень 1 · под углом 45°','h'],[1,2,'шагаешь руками к стене','c'],[1,2.5,'ступень 2 · грудью к стене','h'],[0,2,'выход · шагаешь руками обратно','c']] },
+  S:[[0,3,'стопы на стене, тело под 45°, руки прямые','h']] },
 hollow:{ base:{hip:[100,170],ta:-76,kn:'U',el:'U'},
   P:[{f:[130,138],h:[92,146]},{f:[178,157],h:[5,145]}],
-  S:[[0,2,'ступень 1 · колени к груди','h'],[1,1.2,'','c'],[1,2.5,'ступень 3 · всё прямое, поясница в полу','h'],[0,1.2,'','c']] },
+  S:[[0,3,'колени к груди, лопатки оторваны, поясница в полу','h']] },
 deepsquat:{ bg:'<path class="eq" d="M141 -24 V180 M135 100 H147 M135 70 H147 M135 130 H147 M135 40 H147"/>',
   base:{f:[100,176],kn:'R',el:'D',h:[139,100]},
   P:[{hip:[80,150],ta:12},{hip:[85,152],ta:7}],
@@ -449,7 +449,7 @@ function svgOf(A,p){
   return o;
 }
 const CDN='https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/';
-const PH={squat:['Barbell_Squat',[0,1]],goblet:['Goblet_Squat',[0,1]],bench:['Barbell_Bench_Press_-_Medium_Grip',[0,1]],pullup:['Pullups',[0,1]],hyper:['Hyperextensions_Back_Extensions',[0,1]],lateral:['Side_Lateral_Raise',[0,1]],pushdown:['Triceps_Pushdown',[0,0.5,1]],rdl:['Romanian_Deadlift',[1,0]],ohp:['Dumbbell_Shoulder_Press',[1,0]],row:['Seated_Cable_Rows',[0,1]],bss:['Split_Squat_with_Dumbbells',[0,1]],incline:['Incline_Dumbbell_Press',[1,0]],curl:['EZ-Bar_Curl',[0,0.5,1]],bwsquat:['Bodyweight_Squat',[0,1]],pushup:['Pushups',[0,1]],hinge:['Good_Morning',[0,1]]};
+const PH={squat:['Barbell_Squat',[0,1]],goblet:['Goblet_Squat',[0,1]],bench:['Barbell_Bench_Press_-_Medium_Grip',[0,1]],pullup:['Pullups',[0,1]],hyper:['Hyperextensions_Back_Extensions',[0,1]],lateral:['Side_Lateral_Raise',[0,1]],pushdown:['Triceps_Pushdown',[0,0.5,1]],rdl:['Romanian_Deadlift',[1,0]],ohp:['Dumbbell_Shoulder_Press',[1,0]],row:['Seated_Cable_Rows',[0,1]],bss:['Split_Squat_with_Dumbbells',[0,1]],incline:['Incline_Dumbbell_Press',[1,0]],curl:['EZ-Bar_Curl',[0,0.5,1]],bwsquat:['Bodyweight_Squat',[0,1]],pushup:['Pushups',[0,1]],hinge:['Good_Morning',[0,1]],hang:['Pullups',[0]],lsit:['Dips_-_Chest_Version',[0]],sideplank:['Side_Bridge',[1]]};
 function fig(name,cap){
   const A=ANIMS[name]; if(!A) return '';
   const P=PH[name], shots=P?'<div class="shots"><img class="p0" alt="" loading="lazy" src="'+CDN+P[0]+'/0.jpg"><img class="p1" alt="" loading="lazy" src="'+CDN+P[0]+'/1.jpg"></div>':'';
@@ -499,6 +499,14 @@ const KEYS={
 };
 for(const k in KEYS) EX[k].key=KEYS[k];
 ['hang','lsit','sideplank','handstand','hollow'].forEach((a,i)=>{STATIC[i].anim=a;});
+[
+ 'Повисни на турнике на прямых руках и просто виси. 3 раза. Каждый раз держишь, пока хват чистый, но не дольше 30 секунд. Между подходами минута.',
+ 'Запрыгни в упор на брусья: руки прямые, плечи тянешь вниз от ушей, ноги просто висят. 3 раза до 20–30 секунд, отдых минута. Колени пока не поднимаешь.',
+ 'Ляг на бок и обопрись на предплечье, локоть ровно под плечом. Подними таз, чтобы тело стало прямой линией от стоп до головы, как на фото. Держи до 30 секунд, потом другой бок. По 2 раза на каждый.',
+ 'Встань в упор лёжа стопами к стене. Шагай ногами вверх по стене и руками к стене, пока тело не встанет под 45°. Руки прямые. Держи до 30 секунд, выходи шагами обратно. 3 раза.',
+ 'Ляг на спину, подтяни колени к груди, оторви лопатки от пола, поясницу вдави в пол. Держи до 30 секунд. 3 раза, отдых минута.'
+].forEach((t,i)=>{STATIC[i].now=t;});
+STATIC[2].cue='Это планка на боку, а не лицом вниз. Таз не проваливается к полу и не уходит назад. Смотришь вперёд.';
 ['deepsquat','hang','hipflex'].forEach((a,i)=>{MOB[i].anim=a;});
 const flow=(rows,why)=>'<table><tr><th>Минуты</th><th>Что</th></tr>'+rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')+'</table><div class="note">'+why+'</div>';
 const WHY_ST='<b>Когда статика.</b> Всегда после силовой части. Удержания утомляют хват, плечи и корпус, а они нужны в подтягиваниях, жимах и тягах. Сделаешь статику первой — просядут веса в главном.';
@@ -538,7 +546,7 @@ function scard(n, e){
   return `<details><summary><span class="num">${n}</span><span class="ttl">${e.t}${e.warn?'<span class="tag w">живот</span>':''}<span class="dose">${e.dose}</span></span><span class="chev">›</span></summary>
   <div class="body">
    ${fig(e.anim)}
-   ${e.steps?'<h3>Ступени</h3><ol style="margin:0;padding-left:20px">'+e.steps.map(s=>'<li style="margin-bottom:4px">'+s+'</li>').join('')+'</ol>':''}
+   ${e.now?'<div class="key"><small>Делай сейчас</small>'+e.now+'</div>':''}${e.steps?'<h3>Потом, когда держишь 3 × 30 секунд · не сейчас</h3><ol start="2" style="margin:0;padding-left:20px">'+e.steps.slice(1).map(s=>'<li style="margin-bottom:4px">'+s+'</li>').join('')+'</ol>':''}
    <h3>Как держать</h3><p>${e.cue}</p>
    ${e.video?'<div class="row"><a class="btn" href="'+yt(e.video)+'">Видео на YouTube</a></div>':''}
   </div></details>`;
@@ -577,7 +585,7 @@ B: `<h2>Ход тренировки</h2>${FLOW_B}
  ${card('1',EX.rdl)}${card('2',EX.ohp)}${card('3',EX.row)}${card('4',EX.bss)}${card('5',EX.incline)}${card('6',EX.curl)}
  <h2>Статика B · 8 минут · после силовой, до велосипеда</h2>${scard('7',STATIC[3])}${scard('8',STATIC[4])}
  <h2>Выносливость</h2>${card('9',EX.bike)}`,
-S: `<div class="note"><b>Правило статики.</b> Три подхода, отдых минута. Держишь, пока форма чистая, и заканчиваешь за 2–3 секунды до срыва. Держится 3 × 30 секунд — переходишь на следующую ступень. Метка «живот» — нагрузка на брюшную стенку: первые 4 недели только первая ступень.</div>
+S: `<div class="note"><b>Как читать карточки.</b> В каждой сверху блок «Делай сейчас» — это и есть твоё задание на первые недели, больше ничего не нужно. Список «Потом» — усложнения на будущее: к следующему пункту переходишь, только когда текущий держится 3 раза по 30 секунд. Метка «живот» — нагрузка на живот: первые 4 недели только «Делай сейчас».</div>
  ${STATIC.map((s,i)=>scard(i+1,s)).join('')}
  <h2>Подвижность</h2>${MOB.map((m,i)=>scard(i+1,m)).join('')}
  <div class="note">Основную подвижность дают сами упражнения в полную амплитуду: глубокий присед, румынская тяга, болгарские выпады, полный вис в подтягиваниях. Эти три растяжки — добавка в конце A.</div>`,
